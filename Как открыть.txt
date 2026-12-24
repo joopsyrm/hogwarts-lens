@@ -71,11 +71,11 @@ Home — вернуть линзу наверх
 
 Вставка на сайт
 
-Откройте iframe.html, чтобы увидеть пример на цветном фоне. В саму страницу вставьте код ниже. В примере папка Music с распакованным сайтом находится рядом со страницей, в которую вы вставляете витраж. Для другого расположения измените src на адрес файла index.html витража.
+Вставьте код ниже в HTML своей страницы. Чтобы использовать локальную копию, замените ссылку в src на путь к Music/index.html. В файле iframe.html есть пример такой вставки.
 
 <div style="width:100%;aspect-ratio:1">
-  <iframe src="./Music/index.html" title="Хогвартс · Музыкальные артефакты"
-    allow="autoplay" style="display:block;width:100%;height:100%;border:0;background:transparent"></iframe>
+  <iframe src="https://joopsyrm.github.io/hogwarts-lens/" title="Хогвартс · Музыкальные артефакты"
+    allow="autoplay" style="display:block;width:100%;height:100%;border:0;background:transparent;color-scheme:inherit"></iframe>
 </div>
 
-Витраж занимает квадрат по центру iframe. Скруглённые углы и поля за рамкой прозрачны.
+Витраж занимает квадрат по центру iframe. В скруглённых углах и за рамкой виден фон вашего сайта. При открытии ссылки в отдельной вкладке браузер может показывать там белый или тёмный цвет.

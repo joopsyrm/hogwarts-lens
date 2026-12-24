@@ -1,4 +1,5 @@
 * {box-sizing:border-box}
+:root {color-scheme:light dark}
 html,body {margin:0;background:transparent;overflow:hidden}
 body {display:grid;place-items:center;height:100vh;height:100dvh;color:#ffedc5}
 main {
