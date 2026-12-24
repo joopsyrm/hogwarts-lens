@@ -1,0 +1,239 @@
+* {box-sizing:border-box}
+html,body {margin:0;background:transparent;overflow:hidden}
+body {display:grid;place-items:center;height:100vh;height:100dvh;color:#ffedc5}
+main {
+  width:min(100vw,100vh);width:min(100vw,100dvh);aspect-ratio:1;
+  border:1px solid #d6ad61;border-radius:18px;position:relative;
+  overflow:hidden;isolation:isolate;container-type:inline-size;
+  background:#000;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  --x:50%;--y:42%;--falloff:clamp(40px,11.5cqw,115px);
+}
+p {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hall,.stone,.hall::after,main::after {position:absolute;inset:0}
+.cast {
+  position:absolute;inset:0;z-index:6;border:0;padding:0;
+  background:transparent;cursor:pointer;border-radius:inherit;
+}
+.cast:focus-visible {outline:2px solid #afdbff;outline-offset:-5px}
+
+.hall {opacity:.33;transition:opacity .5s ease-in-out}
+main.lit .hall {opacity:1;transition-duration:.65s}
+/* The square plate has an opening centered at (620,513) with radii 360 and 364. */
+.stone {
+  background:url(assets/court.png) 44.65% 30.4% / 112% 110.75% no-repeat;
+}
+.panel {
+  position:absolute;left:50%;top:42%;width:65.3%;aspect-ratio:1;transform:translate(-50%,-50%);
+  padding:0;border:0;background:transparent;border-radius:50%;
+  isolation:isolate;touch-action:none;
+}
+.panel * {position:absolute;display:block;pointer-events:none;user-select:none;inset:0}
+img,canvas {width:100%;height:100%}
+.ring {filter:brightness(1.05);transition:filter .6s}
+.glass {inset:13.33%;border-radius:50%;overflow:hidden;background:#05203a}
+.panel .scene-play {
+  width:100%;height:100%;border:0;border-radius:50%;background:transparent;
+  padding:0;appearance:none;pointer-events:auto;cursor:pointer;
+}
+.scene-play:focus-visible {outline:2px solid #beeaff;outline-offset:-3px}
+.painting {transform:translate(3.1%,-1.7%)}
+.painting::before,.painting::after{
+  content:"";position:absolute;inset:0;background:url(assets/castle.png) center/100% no-repeat;
+}
+.painting::before{transform:translateX(-99.8%) scaleX(-1)}
+.painting::after{transform:translateY(99.8%) scaleY(-1)}
+.panel.playing .ring {filter:brightness(1.22) saturate(1.1)}
+.panel.playing .glass {filter:brightness(1.07)}
+canvas {mix-blend-mode:screen}
+/* Two layers crossfade so the stonework never jumps in brightness. */
+.hall::before,.hall::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  transition:opacity .55s ease;
+}
+.hall::before {
+  background:radial-gradient(ellipse 52% 12% at 50% 95%,#01061048 10%,#01061065 80%,#01061070),
+             radial-gradient(circle at 50% 42%,#04143318 20%,#00133522 32%,#010610a8 42%,#010610ba 53%,transparent 66%);
+}
+@property --glass-shade {
+  syntax:"<number>";
+  inherits:false;
+  initial-value:1;
+}
+@property --beam-strength {
+  syntax:"<number>";
+  inherits:false;
+  initial-value:1;
+}
+.hall::after {
+  --glass-shade:1;
+  --beam-strength:1;
+  opacity:0;
+  transition:opacity .55s ease, --glass-shade .55s ease, --beam-strength .25s ease;
+  background:radial-gradient(circle at 50% 42%,
+    rgb(4 20 51 / calc(.51 * var(--glass-shade))) 0%,
+    rgb(0 19 53 / calc(.592 * var(--glass-shade))) 29%,
+    #020e25c9 37%,#010610c4 57%,#000107d1);
+}
+/* Lighten the glass, keeping the surrounding brickwork in shadow. */
+main.awakened.tracking:not(.touch) .hall:has(.panel:hover)::after {--glass-shade:.54}
+main.awakened.tracking.playing:not(.touch) .hall:has(.panel:hover)::after {--glass-shade:.66}
+main.tracking .hall::after {
+  --beam:radial-gradient(circle at var(--x) var(--y),
+    rgb(0 0 0 / calc(1 - .467 * var(--beam-strength))),
+    rgb(0 0 0 / calc(1 - .2 * var(--beam-strength))) calc(var(--falloff)*.45),
+    #000 var(--falloff));
+  -webkit-mask-image:var(--beam);mask-image:var(--beam);
+}
+main.lit .hall::before {opacity:0}
+main.lit .hall::after {opacity:1}
+main.lit.playing .hall::after {opacity:.55}
+main.lit.touch .hall::after,main.lit.keyboard .hall::after {opacity:.65}
+main::after {
+  content:"";pointer-events:none;opacity:.26;transition:opacity .45s;
+  background:radial-gradient(circle at 50% 42%,#437dff15 18%, #247dff36 30%,#52baff51 32%,#248fff22 34%, transparent 42%);
+  mix-blend-mode:screen;
+}
+main.lit::after {opacity:1}
+main.awakened {-webkit-touch-callout:none;user-select:none}
+main.awakened .stone {touch-action:pinch-zoom}
+main.nox .hall,main.nox .hall::before,main.nox .hall::after,main.nox::after {
+  transition:opacity .62s ease-in-out .13s;
+}
+main.nox .spark {transition:opacity .28s ease .13s}
+.spark {
+  position:absolute;z-index:5;pointer-events:none;left:var(--x);top:var(--y);
+  width:clamp(56px,13.5cqw,135px);aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#fff 0 2%,#dcfcffdb 4%,#89ddff82 9%,#4898ff40 22%,#126fff10 48%,transparent 69%);
+  opacity:0;transition:opacity .23s;mix-blend-mode:screen;
+}
+.spark::before,.spark::after {
+  content:"";position:absolute;inset:27% 49.25%;
+  background:linear-gradient(transparent,#d4fdff 47%,white 50%,#b4efff 56%,transparent);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+.spark::after {transform:rotate(90deg) scaleY(.76)}
+main.lit.tracking .spark {opacity:.81}
+main.awakened.lit.tracking .spark::before {animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle {from{transform:scaleY(.62);opacity:.5}to{transform:scaleY(1.14);opacity:1}}
+
+/* The audio clock drives the initial light. CSS transitions resume after the spell. */
+main.casting {--light:0;--crest:0;--shade:1}
+main.casting.touch,main.casting.keyboard {--shade:.65}
+main.casting .hall {opacity:calc(.33 + .67 * var(--light));transition:none}
+main.casting .hall::before {opacity:calc(1 - var(--light));transition:none}
+main.casting .hall::after {opacity:calc(var(--shade) * var(--light));transition:none}
+main.casting::after {opacity:calc(.26 + .74 * var(--light));transition:none}
+main.casting.tracking .spark {opacity:calc(.81 * var(--light));transition:none}
+main.casting::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(circle at 50% 42%,#a5e3ff27 0%,#94deff47 29%,#477efa18 36%,transparent 47%);
+  opacity:var(--crest);mix-blend-mode:screen;
+}
+.mote {
+  position:absolute;z-index:4;pointer-events:none;border-radius:50%;
+  width:clamp(8px,1.9cqw,17px);aspect-ratio:1;mix-blend-mode:screen;
+  background:radial-gradient(circle,#ceefff 0%,#99d6ffb0 29%,#78bfff4d 49%,transparent 71%);
+  animation:vanish .38s ease-out forwards;
+}
+@keyframes vanish {
+  from {opacity:.27;transform:translate(-50%,-50%) scale(1)}
+  to {opacity:0;transform:translate(-50%,-50%) scale(.48)}
+}
+@property --dust-light {
+  syntax:"<number>";
+  inherits:false;
+  initial-value:0;
+}
+.dust {
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  z-index:1;mix-blend-mode:screen;
+  /* The mask stays fixed to the beam while each speck falls through it. */
+  --dust-light:0;
+  --dust-mask:radial-gradient(circle var(--falloff) at var(--x) var(--y),
+    rgb(0 0 0 / calc(.5 + .5 * var(--dust-light))) 0%,
+    rgb(0 0 0 / calc(.5 + .32 * var(--dust-light))) 44%,
+    rgb(0 0 0 / .5) 100%);
+  -webkit-mask-image:var(--dust-mask);mask-image:var(--dust-mask);
+  transition:--dust-light .23s ease;
+}
+main.casting.tracking .dust {--dust-light:var(--light);transition:none}
+main.lit.tracking .dust {--dust-light:1}
+/* Keep the volume control visible while the cursor's light recedes. */
+main.lit:has(#volume:is(:hover,:active)) .hall::after {--beam-strength:0}
+main.lit:has(#volume:is(:hover,:active)) .spark {opacity:0}
+main.lit:has(#volume:is(:hover,:active)) .dust {--dust-light:0}
+.dust i {
+  position:absolute;top:-2%;border-radius:50%;aspect-ratio:1;
+  width:clamp(1.2px,calc(var(--size) * 1cqw),3px);
+  background:currentColor;box-shadow:0 0 3px currentColor;
+  animation:fall var(--fall) linear var(--offset) infinite,
+            drift var(--sway) ease-in-out var(--offset) infinite alternate;
+}
+@keyframes fall {to {transform:translateY(104cqw)}}
+@keyframes drift {
+  from {translate:0 0;opacity:calc(.84 * var(--glint))}
+  to {translate:var(--travel) 0;opacity:calc(2 * var(--glint))}
+}
+@media (prefers-reduced-motion:reduce) {
+  .spark,.hall,main::after,.hall::before,.hall::after,.ring {transition:none!important}
+  main.awakened.lit.tracking .spark::before {animation:none}
+  .mote,.dust,main.casting::before {display:none}
+}
+
+/* Preserve the resting glow outside the wave. The centre stays at the tap,
+   even when the pointer leaves the plate during the incantation. */
+@media (prefers-reduced-motion:no-preference) {
+  main.casting .hall {
+    opacity:1;
+    --reveal:radial-gradient(circle at var(--origin),
+      #000 calc(var(--radius,-12cqw) - 19cqw),
+      #0005 calc(var(--radius,-12cqw) + 10cqw));
+    -webkit-mask-image:var(--reveal);mask-image:var(--reveal);
+  }
+  main.casting::before {
+    background:radial-gradient(circle at var(--origin),
+      transparent calc(var(--radius) - 20cqw),#4689fe17 calc(var(--radius) - 8cqw),
+      #a7eaff50 var(--radius),#588fff18 calc(var(--radius) + 5cqw),
+      transparent calc(var(--radius) + 13cqw)),
+      radial-gradient(circle at var(--origin),#e2ffff8a, #63bdff30 9%,transparent 23%);
+    opacity:calc(.35 * var(--light) * (1 - var(--light)) + var(--crest));
+  }
+}
+.glass > .painting > canvas {mix-blend-mode:normal}
+.glass > .painting > .lake-sky {
+  opacity:0;transition:opacity .55s;mix-blend-mode:overlay;
+}
+.glass > .painting > .lake-sky.active {opacity:1;transition-duration:.32s}
+@media(prefers-reduced-motion:reduce){.lake-sky{display:none}}
+.panel .facets {opacity:0;transition:opacity .32s;mix-blend-mode:screen}
+main.awakened.tracking:not(.touch):not(:has(#volume:hover)) .facets {opacity:1}
+.reflection {
+  position:absolute;inset:88.5% 0 0;pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 13%,#000 70%,#0009);
+  background:radial-gradient(ellipse 29% 92% at var(--pool,50%) var(--depth,50%),
+      rgb(var(--tint) / .86),rgb(var(--tint) / .46) 43%,transparent 100%),
+      linear-gradient(rgb(var(--tint) / .32),rgb(var(--tint) / .12));
+  mix-blend-mode:color;opacity:0;transition:opacity .55s;
+}
+.reflection + .reflection {
+  mix-blend-mode:color-dodge;
+  background:radial-gradient(ellipse 25% 80% at var(--pool,50%) var(--depth,50%),
+      rgb(var(--tint) / .62),transparent);
+}
+.playing .reflection {opacity:1}
+main.frozen .panel {
+  filter:saturate(.24) brightness(1.34) drop-shadow(0 0 1.65cqw #91e3ffb0);
+  transition:filter .52s ease-in-out;
+}
+main.frozen.thawing .panel {filter:none;transition-duration:var(--melt-time)}
+.thaw {
+  position:absolute;z-index:4;left:50%;top:42%;width:65.3%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;padding:0;border:0;
+  background:transparent;cursor:pointer;touch-action:manipulation;
+}
+.thaw:focus-visible {outline:2px solid #d5faff;outline-offset:3px}
+.thawing .thaw {cursor:default}
+.spell-trail {position:absolute;inset:0;pointer-events:none;z-index:4;mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce) {
+  .reflection,.panel .facets {display:none}
+}

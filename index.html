@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="normal">
+  <title>Хогвартс · Музыкальные артефакты</title>
+  <meta name="description" content="Круглый музыкальный витраж с ночным Хогвартсом. Выберите один из девяти артефактов. Дары Смерти управляют воспроизведением.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="window.css">
+  <link rel="stylesheet" href="lens.css">
+  <link rel="stylesheet" href="player.css">
+  <script defer src="levels.js"></script>
+  <script defer src="atmospheres.js"></script>
+  <script defer src="panes.js"></script>
+  <script defer src="lake-sky.js"></script>
+  <script defer src="lights.js"></script>
+  <script defer src="lumos.js"></script>
+  <script defer src="lens.js"></script>
+  <script defer src="gestures.js"></script>
+</head>
+<body>
+  <main aria-label="Хогвартс над Чёрным озером">
+    <button class="cast" type="button" aria-label="Произнести «Люмос» и зажечь витраж"></button>
+    <div class="hall" inert>
+      <div class="stone">
+        <div class="panel" role="group" aria-label="Музыкальные артефакты" aria-describedby="hint">
+          <span class="glass">
+            <span class="painting">
+              <img src="assets/castle.png" width="1254" height="1254" fetchpriority="high" alt="Хогвартс в лунном свете, внизу — Чёрное озеро и лодка с фонарём">
+              <canvas aria-hidden="true" width="1254" height="1254"></canvas>
+            </span>
+            <button type="button" class="scene-play" aria-label="Замок и озеро — воспроизвести или поставить на паузу"></button>
+          </span>
+          <img class="ring" src="assets/houses.png" width="1254" height="1254" fetchpriority="high" alt="По кругу чередуются лев, змея, орёл и барсук">
+
+        </div>
+      </div>
+    </div>
+    <p id="hint">Нажмите на замок или озеро, чтобы включить музыку или поставить её на паузу. Для выбора мелодии нажмите на артефакт или цифру от 1 до 9. Двойное нажатие начинает мелодию заново. Дары Смерти в центре и пробел управляют воспроизведением. Линзу можно перетаскивать или поворачивать стрелками. Удерживайте нажатие дольше трёх секунд, чтобы произнести «Нокс» и погасить свет.</p>
+    <p role="status"></p>
+    <div class="volume">
+      <input id="volume" type="range" min="0" max="100" step="1" value="78" aria-label="Громкость">
+    </div>
+    <audio id="music" preload="none"></audio>
+    <audio id="lumos" preload="auto" src="tracks/lumos.mp3"></audio>
+    <audio id="nox" preload="auto" src="tracks/nox.wav"></audio>
+    <div class="spark" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
